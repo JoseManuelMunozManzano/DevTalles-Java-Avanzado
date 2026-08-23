@@ -1,0 +1,10 @@
+services:
+  mi-cv:
+    container_name: mi-cv
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mi-cv:latest
+    ports:
+      - "8085:8080"
+    restart: unless-stopped

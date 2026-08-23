@@ -1,11 +1,26 @@
-# Etapa de construcción del .jar
+# Etapa de construcción: compilar la aplicación con JDK
 FROM eclipse-temurin:25-jdk AS build
+
+# Establece el directorio de trabajo dentro del contenedor
 WORKDIR /app
+
+# Copia todos los archivos del proyecto al contenedor
 COPY . .
+
+# Ejecuta Maven para limpiar y compilar el proyecto, generando el .jar (sin tests)
 RUN ./mvnw clean package -DskipTests
-# Etapa de ejecución del .jar y creación de la imagen
+
+# Etapa de ejecución: usar solo JRE para correr la aplicación en producción
 FROM eclipse-temurin:25-jre
+
+# Establece el directorio de trabajo en esta nueva imagen
 WORKDIR /app
-COPY --from=build /app/target/*.jar CV.jar
+
+# Copia el archivo .jar generado en la etapa anterior al directorio actual y lo renombra
+COPY --from=build /app/target/*.jar MiCV.jar
+
+# Expone el puerto 8080 para acceder a la aplicación
 EXPOSE 8080
-CMD ["java", "-jar", "CV.jar"]
+
+# Comando para ejecutar la aplicación cuando se inicie el contenedor
+CMD ["java", "-jar", "MiCV.jar"]

@@ -3107,3 +3107,28 @@ Yo voy a desplegar este proyecto en Docker, en mi Raspberry Pi.
 En el proyecto `04-Tu-CV-Spring-Boot`, en la raiz, creamos:
 
 - `Dockerfile`
+  - Se explica cada uno de los comandos.
+- `.dockerignore`
+  - Archivos a ignorar.
+- `docker-compose.yml`
+  - Pasos para crear el contenedor.
+
+- Copio el proyecto a mi Raspberry Pi. En concreto
+
+```bash
+rsync -av --progress \
+  --exclude 'target/' \
+  --exclude '.git/' \
+  --exclude '.idea/' \
+  --exclude '.vscode/' \
+  /home/jmunoz/Programacion/04-Tu-CV-Spring-Boot/ \
+  pi@IP_DE_LA_RASPBERRY:/home/pi/docker/projects/MiCV/
+```
+
+- Accedemos en la Raspberry Pi al proyecto y construimos el contenedor y lo arrancamos con el siguiente comando
+
+```bash
+docker compose up -d --build
+```
+
+- Ejecutar desde un navegador: http://IP_DE_LA_RASPBERRY:8085
